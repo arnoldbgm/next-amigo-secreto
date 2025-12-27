@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Room {
+  id            String         @id @default(cuid())
+  code          String         @unique
+  status        String         @default("predicting") // "predicting", "locked", "results"
+  createdAt     DateTime       @default(now())
+  participants  Participant[]
+  assignments   Assignment[]
+  predictions   Prediction[]
+}
+
+model Participant {
+  id                    String       @id @default(cuid())
+  roomId                String
+  name                  String
+  isAdmin               Boolean      @default(false)
+  createdAt             DateTime     @default(now())
+
+  room                  Room         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  givenAssignments      Assignment[] @relation("GiverAssignments")
+  receivedAssignments   Assignment[] @relation("ReceiverAssignments")
+  predictions           Prediction[] @relation("UserPredictions")
+  predictedAsGiver      Prediction[] @relation("PredictedGiver")
+  predictedAsReceiver   Prediction[] @relation("PredictedReceiver")
+
+  @@unique([roomId, name])
+  @@index([roomId])
+}
+
+model Assignment {
+  id         String      @id @default(cuid())
+  roomId     String
+  giverId    String
+  receiverId String
+
+  room       Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  giver      Participant @relation("GiverAssignments", fields: [giverId], references: [id], onDelete: Cascade)
+  receiver   Participant @relation("ReceiverAssignments", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, giverId])
+  @@index([roomId])
+}
+
+model Prediction {
+  id                  String      @id @default(cuid())
+  roomId              String
+  userId              String
+  predictedGiverId    String
+  predictedReceiverId String
+
+  room                Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user                Participant @relation("UserPredictions", fields: [userId], references: [id], onDelete: Cascade)
+  predictedGiver      Participant @relation("PredictedGiver", fields: [predictedGiverId], references: [id], onDelete: Cascade)
+  predictedReceiver   Participant @relation("PredictedReceiver", fields: [predictedReceiverId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId, predictedReceiverId])
+  @@index([roomId, userId])
+}
