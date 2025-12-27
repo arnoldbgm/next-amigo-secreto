@@ -1,5 +1,5 @@
 // app/api/rooms/[code]/participants/route.ts
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { setSession } from "@/lib/session";
 import { z } from "zod";
@@ -12,10 +12,12 @@ const ParticipantNameSchema = z.object({
 
 import { getSession } from "@/lib/session";
 
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+export async function GET(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+    let code: string | undefined; // Declare code here
     try {
         const session = await getSession();
-        const { code } = params;
+        const awaitedParams = await context.params;
+        code = awaitedParams.code; // Assign to the outer code variable
 
         // 1. Encontrar la sala para obtener su ID
         const room = await prisma.room.findUnique({
@@ -50,16 +52,18 @@ export async function GET(req: Request, { params }: { params: { code: string } }
     }
 }
 
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+  let code: string | undefined; // Declare code here
   try {
-    const { code } = params;
+    const awaitedParams = await context.params;
+    code = awaitedParams.code; // Assign to the outer code variable
     
     // 1. Validar el cuerpo de la petición
     const body = await req.json();
     const validation = ParticipantNameSchema.safeParse(body);
 
     if (!validation.success) {
-      return NextResponse.json({ message: "Nombre inválido.", errors: validation.error.formErrors }, { status: 400 });
+      return NextResponse.json({ message: "Nombre inválido.", errors: validation.error.flatten().formErrors }, { status: 400 });
     }
     const { name } = validation.data;
 

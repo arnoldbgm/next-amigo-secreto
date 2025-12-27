@@ -1,5 +1,5 @@
 // app/api/rooms/[code]/results/route.ts
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 
@@ -9,10 +9,18 @@ type Score = {
     score: number;
 }
 
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+type FinalAssignment = {
+    giver: string;
+    receiver: string;
+}
+
+export async function GET(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+  let code: string | undefined; // Declare code here
   try {
     const session = await getSession();
-    const { code } = params;
+    const awaitedParams = await context.params;
+    code = awaitedParams.code; // Assign to the outer code variable
+
 
     // 1. Validar sesión
     if (!session.participantId || !session.roomId) {
@@ -62,7 +70,7 @@ export async function GET(req: Request, { params }: { params: { code: string } }
     const ranking = Object.values(scores).sort((a, b) => b.score - a.score);
 
     // 7. Preparar la respuesta
-    const response: { ranking: Score[], assignments?: any[] } = { ranking };
+    const response: { ranking: Score[], assignments?: FinalAssignment[] } = { ranking };
     
     // Si el usuario es admin, incluir las asignaciones reales
     if (session.isAdmin) {
@@ -76,7 +84,7 @@ export async function GET(req: Request, { params }: { params: { code: string } }
     return NextResponse.json(response);
 
   } catch (error) {
-    console.error(`Error al obtener los resultados [${params.code}]:`, error);
+    console.error(`Error al obtener los resultados [${code}]:`, error);
     return NextResponse.json({ message: "Ocurrió un error en el servidor." }, { status: 500 });
   }
 }

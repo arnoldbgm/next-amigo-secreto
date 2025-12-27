@@ -35,11 +35,11 @@ export default async function PredictPage() {
 
     // 4. Renderizar el formulario de predicción
     return (
-        <main className="min-h-screen bg-neutral-50 dark:bg-neutral-950 p-4 sm:p-8">
+        <main className="min-h-screen p-4 sm:p-8">
             <div className="max-w-3xl mx-auto">
                  <header className="mb-8">
                     <Button variant="ghost" asChild>
-                        <Link href="/dashboard" className="flex items-center gap-2 text-sm text-neutral-600">
+                        <Link href="/dashboard" className="flex items-center gap-2 text-sm">
                             <ArrowLeft className="h-4 w-4" />
                             Volver al Dashboard
                         </Link>

@@ -7,11 +7,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Trophy, Gift, CheckCircle, XCircle } from "lucide-react";
 
-type Score = {
-    participantId: string;
-    name: string;
-    score: number;
-}
+
 
 type FinalAssignment = {
     giver: string;
@@ -102,17 +98,17 @@ export default async function ResultsPage() {
     // --- Fin de la lógica de cálculo ---
 
     return (
-        <main className="min-h-screen bg-neutral-50 dark:bg-neutral-950 p-4 sm:p-8">
+        <main className="min-h-screen p-4 sm:p-8">
             <div className="max-w-4xl mx-auto">
                 <header className="mb-8">
                     <Button variant="ghost" asChild>
-                        <Link href="/dashboard" className="flex items-center gap-2 text-sm text-neutral-600">
+                        <Link href="/dashboard" className="flex items-center gap-2 text-sm">
                             <ArrowLeft className="h-4 w-4" />
                             Volver al Dashboard
                         </Link>
                     </Button>
                     <h1 className="text-3xl font-bold mt-2">Resultados Finales</h1>
-                    <p className="text-neutral-500">¡Descubre quién ganó y quién regala a quién!</p>
+                    <p className="text-zinc-500">¡Descubre quién ganó y quién regala a quién!</p>
                 </header>
 
                 <div className="space-y-6">
@@ -124,14 +120,14 @@ export default async function ResultsPage() {
                         <CardContent>
                             <ul className="space-y-3">
                                 {ranking.map((player, index) => (
-                                    <li key={player.participantId} className="flex items-center justify-between p-3 rounded-lg bg-neutral-100 dark:bg-neutral-900">
+                                    <li key={player.participantId} className="flex items-center justify-between p-3 rounded-lg bg-zinc-100">
                                         <div className="flex items-center gap-3">
                                             <span className="font-bold text-lg w-6">{index + 1}.</span>
-                                            <span className={player.score === highScore && highScore > 0 ? "font-bold text-yellow-600" : ""}>{player.name}</span>
-                                            {player.participantId === session.participantId && <span className="text-xs font-semibold text-blue-600">(Tú)</span>}
+                                            <span className={player.score === highScore && highScore > 0 ? "font-bold text-amber-500" : ""}>{player.name}</span>
+                                            {player.participantId === session.participantId && <span className="text-xs font-semibold text-blue-500">(Tú)</span>}
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            {player.score === highScore && highScore > 0 && <Trophy className="h-5 w-5 text-yellow-500" />}
+                                            {player.score === highScore && highScore > 0 && <Trophy className="h-5 w-5 text-amber-500" />}
                                             <span className="font-bold text-lg">{player.score} {player.score === 1 ? 'acierto' : 'aciertos'}</span>
                                         </div>
                                     </li>
@@ -150,28 +146,28 @@ export default async function ResultsPage() {
                             {ranking.map(({ participantId }) => {
                                 const userData = resultsByUser[participantId];
                                 return (
-                                    <details key={participantId} className="bg-neutral-100 dark:bg-neutral-900 rounded-lg p-4">
+                                    <details key={participantId} className="bg-zinc-100 rounded-lg p-4">
                                         <summary className="font-semibold text-lg cursor-pointer">
                                             {userData.name} - {userData.score} {userData.score === 1 ? 'acierto' : 'aciertos'}
                                         </summary>
-                                        <ul className="mt-4 space-y-3 pl-4 border-l-2 border-neutral-200 dark:border-neutral-700">
+                                        <ul className="mt-4 space-y-3 pl-4 border-l-2 border-zinc-200">
                                             {userData.predictions.length > 0 ? userData.predictions.map((pred, i) => (
                                                 <li key={i} className="flex flex-col">
                                                     <div className="flex items-center gap-2">
                                                         {pred.isCorrect 
-                                                            ? <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" /> 
-                                                            : <XCircle className="h-5 w-5 text-red-500 flex-shrink-0" />}
+                                                            ? <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" /> 
+                                                            : <XCircle className="h-5 w-5 text-red-600 flex-shrink-0" />}
                                                         <p>
                                                             Predijo: <span className="font-semibold">{pred.predictedGiverName}</span> → <span className="font-semibold">{pred.predictedReceiverName}</span>
                                                         </p>
                                                     </div>
                                                     {!pred.isCorrect && (
-                                                        <p className="pl-7 text-xs text-neutral-500">
+                                                        <p className="pl-7 text-xs text-zinc-500">
                                                             Respuesta correcta: <span className="font-semibold">{pred.correctGiverName}</span>
                                                         </p>
                                                     )}
                                                 </li>
-                                            )) : <p className="text-sm text-neutral-500">No se encontraron predicciones.</p>}
+                                            )) : <p className="text-sm text-zinc-500">No se encontraron predicciones.</p>}
                                         </ul>
                                     </details>
                                 );
@@ -188,8 +184,8 @@ export default async function ResultsPage() {
                             <CardContent>
                                 <ul className="space-y-2">
                                     {finalAssignments.map((a, i) => (
-                                        <li key={i} className="flex items-center gap-2 p-2 rounded-md bg-neutral-100 dark:bg-neutral-900">
-                                            <Gift className="h-4 w-4 text-neutral-500"/>
+                                        <li key={i} className="flex items-center gap-2 p-2 rounded-md bg-zinc-100">
+                                            <Gift className="h-4 w-4 text-zinc-500"/>
                                             <span className="font-semibold">{a.giver}</span>
                                             <span>le regala a</span>
                                             <span className="font-semibold">{a.receiver}</span>

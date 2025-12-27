@@ -12,6 +12,11 @@ export default async function NamePage({ searchParams }: NamePageProps) {
   const session = await getSession(); // Moved to the top
 
   const code = searchParams.code as string | undefined;
+
+  if (!code) {
+    redirect("/"); // Redirect to home if code is missing
+  }
+
   if (session.roomId) {
     const userRoom = await prisma.room.findUnique({ 
         where: { id: session.roomId },

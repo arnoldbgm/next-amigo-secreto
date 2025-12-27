@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Ban } from "lucide-react";
 
@@ -107,10 +107,10 @@ export function ManualAssignmentForm({ roomCode, participants, hasAssignments, r
   // Si ya hay asignaciones, no mostrar el formulario de creación manual
   if (hasAssignments) {
     return (
-      <div className="flex flex-col items-center justify-center text-center p-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg">
-        <Ban className="h-10 w-10 text-neutral-400 mb-4" />
-        <p className="text-sm text-neutral-500">Ya existen asignaciones para esta sala.</p>
-        <p className="text-xs text-neutral-400 mt-2">Para asignar manualmente, primero tendrías que reiniciar la sala (funcionalidad no implementada) o borrar las asignaciones existentes (no recomendado).</p>
+      <div className="flex flex-col items-center justify-center text-center p-6 bg-zinc-100 rounded-lg">
+        <Ban className="h-10 w-10 text-zinc-500 mb-4" />
+        <p className="text-sm text-zinc-500">Ya existen asignaciones para esta sala.</p>
+        <p className="text-xs text-zinc-500 mt-2">Para asignar manualmente, primero tendrías que reiniciar la sala (funcionalidad no implementada) o borrar las asignaciones existentes (no recomendado).</p>
       </div>
     );
   }
@@ -118,9 +118,9 @@ export function ManualAssignmentForm({ roomCode, participants, hasAssignments, r
   // Si la sala está en estado de resultados, no se pueden hacer cambios
   if (roomStatus === 'results') {
     return (
-        <div className="flex flex-col items-center justify-center text-center p-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg">
-            <Ban className="h-10 w-10 text-neutral-400 mb-4" />
-            <p className="text-sm text-neutral-500">No se pueden hacer asignaciones manuales una vez que los resultados han sido publicados.</p>
+        <div className="flex flex-col items-center justify-center text-center p-6 bg-zinc-100 rounded-lg">
+            <Ban className="h-10 w-10 text-zinc-500 mb-4" />
+            <p className="text-sm text-zinc-500">No se pueden hacer asignaciones manuales una vez que los resultados han sido publicados.</p>
         </div>
     );
   }
@@ -128,9 +128,9 @@ export function ManualAssignmentForm({ roomCode, participants, hasAssignments, r
   // Si no hay participantes, no se puede asignar
   if (participants.length === 0) {
     return (
-        <div className="flex flex-col items-center justify-center text-center p-6 bg-neutral-100 dark:bg-neutral-900 rounded-lg">
-            <Ban className="h-10 w-10 text-neutral-400 mb-4" />
-            <p className="text-sm text-neutral-500">No hay participantes en la sala para asignar.</p>
+        <div className="flex flex-col items-center justify-center text-center p-6 bg-zinc-100 rounded-lg">
+            <Ban className="h-10 w-10 text-zinc-500 mb-4" />
+            <p className="text-sm text-zinc-500">No hay participantes en la sala para asignar.</p>
         </div>
     );
   }
@@ -167,7 +167,7 @@ export function ManualAssignmentForm({ roomCode, participants, hasAssignments, r
               )}
             />
             {form.formState.errors.assignments?.[index]?.receiverId && (
-              <p className="col-span-2 text-sm text-red-500 text-right">
+              <p className="col-span-2 text-sm text-red-600 text-right">
                 {form.formState.errors.assignments?.[index]?.receiverId?.message}
               </p>
             )}
@@ -176,7 +176,7 @@ export function ManualAssignmentForm({ roomCode, participants, hasAssignments, r
       })}
 
       {form.formState.errors.assignments && (
-        <p className="text-sm text-red-500 text-center">
+        <p className="text-sm text-red-600 text-center">
             {form.formState.errors.assignments.message || "Hay errores en las asignaciones."}
         </p>
       )}
@@ -186,7 +186,7 @@ export function ManualAssignmentForm({ roomCode, participants, hasAssignments, r
           {isLoading ? "Guardando..." : "Guardar Asignaciones Manuales"}
         </Button>
         {submitSuccess && <p className="text-green-600">{submitSuccess}</p>}
-        {error && <p className="text-red-500">{error}</p>}
+        {error && <p className="text-red-600">{error}</p>}
       </div>
     </form>
   );

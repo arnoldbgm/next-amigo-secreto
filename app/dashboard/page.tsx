@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Users, Lock, Trophy, Cog, ClipboardCopy } from "lucide-react";
+import { Users, Lock, Trophy, Cog } from "lucide-react";
 
 // Pequeño componente de cliente para el botón de copiar
 import { CopyButton } from "@/components/ui/copy-button";
@@ -57,14 +57,14 @@ export default async function DashboardPage() {
             return {
                 title: "Predicciones Cerradas",
                 description: "La suerte está echada. Esperando a que el administrador revele los resultados.",
-                icon: <Lock className="h-8 w-8 text-orange-500" />,
+                icon: <Lock className="h-8 w-8 text-teal-500" />,
                 cta: <Button disabled>Esperando Resultados</Button>
             };
         case "results":
             return {
                 title: "¡Resultados Disponibles!",
                 description: "Descubre quién te regala y qué tan buen predictor eres.",
-                icon: <Trophy className="h-8 w-8 text-yellow-500" />,
+                icon: <Trophy className="h-8 w-8 text-amber-500" />,
                 cta: <Button asChild><Link href="/results">Ver Resultados</Link></Button>
             };
         default:
@@ -75,11 +75,11 @@ export default async function DashboardPage() {
   const statusInfo = getStatusInfo();
 
   return (
-    <main className="min-h-screen bg-neutral-50 dark:bg-neutral-950 p-4 sm:p-8">
+    <main className="min-h-screen p-4 sm:p-8">
       <div className="max-w-4xl mx-auto">
         <header className="mb-8">
           <h1 className="text-3xl font-bold">¡Hola, {currentUser?.name}!</h1>
-          <p className="text-neutral-500">Bienvenido a tu panel de Amigo Secreto.</p>
+          <p className="text-zinc-500">Bienvenido a tu panel de Amigo Secreto.</p>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -102,10 +102,10 @@ export default async function DashboardPage() {
             </Card>
 
             {session.isAdmin && (
-                 <Card className="border-2 border-purple-500">
+                 <Card className="border-2 border-violet-500">
                     <CardHeader>
                         <div className="flex items-center gap-4">
-                             <Cog className="h-6 w-6 text-purple-500"/>
+                             <Cog className="h-6 w-6 text-violet-500"/>
                              <CardTitle>Panel de Administrador</CardTitle>
                         </div>
                     </CardHeader>
@@ -136,7 +136,7 @@ export default async function DashboardPage() {
                 <ul className="space-y-2">
                   {room.participants.map(p => (
                     <li key={p.id} className="flex items-center gap-2">
-                        <Users className="h-4 w-4 text-neutral-500" />
+                        <Users className="h-4 w-4 text-zinc-500" />
                         <span>{p.name} {p.id === session.participantId && '(Tú)'}</span>
                     </li>
                   ))}

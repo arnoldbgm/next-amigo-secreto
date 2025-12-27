@@ -18,7 +18,7 @@ export default async function HomePage() {
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             Amigo Secreto Predictor
           </h1>
-          <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-400">
+          <p className="mt-4 text-lg text-muted-foreground">
             Crea una sala, invita a tus amigos y compite para ver quién adivina más regalos.
           </p>
         </div>

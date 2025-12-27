@@ -40,8 +40,8 @@ export function GenerateDrawButton({ roomCode, participantCount, disabled }: { r
       <Button onClick={handleDraw} disabled={isLoading || disabled}>
         {isLoading ? "Generando..." : "Generar Sorteo"}
       </Button>
-      {participantCount < 2 && <p className="text-sm text-yellow-600">Necesitas al menos 2 participantes.</p>}
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {participantCount < 2 && <p className="text-sm text-amber-500">Necesitas al menos 2 participantes.</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );
 }
@@ -79,7 +79,7 @@ export function LockPredictionsButton({ roomCode, disabled }: { roomCode: string
             <Button onClick={handleLock} variant="secondary" disabled={isLoading || disabled}>
                 {isLoading ? "Bloqueando..." : "Bloquear Predicciones"}
             </Button>
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {error && <p className="text-sm text-red-600">{error}</p>}
         </div>
     )
 }
@@ -117,7 +117,7 @@ export function PublishResultsButton({ roomCode, disabled }: { roomCode: string;
             <Button onClick={handlePublish} disabled={isLoading || disabled}>
                 {isLoading ? "Publicando..." : "Publicar Resultados"}
             </Button>
-            {error && <p className="text-sm text-red-500">{error}</p>}
+            {error && <p className="text-sm text-red-600">{error}</p>}
         </div>
     )
 }

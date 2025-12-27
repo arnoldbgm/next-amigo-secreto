@@ -63,7 +63,7 @@ export function JoinRoomForm() {
               }}
             />
             {form.formState.errors.code && (
-              <p className="text-sm text-red-500">{form.formState.errors.code.message}</p>
+              <p className="text-sm text-destructive">{form.formState.errors.code.message}</p>
             )}
           </div>
         </CardContent>

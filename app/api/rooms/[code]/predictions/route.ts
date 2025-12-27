@@ -1,13 +1,16 @@
 // app/api/rooms/[code]/predictions/route.ts
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { PredictionsSchema } from "@/lib/validations";
 
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+export async function GET(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+    let code: string | undefined; // Declare code here
     try {
         const session = await getSession();
-        const { code } = params;
+        const awaitedParams = await context.params;
+        code = awaitedParams.code; // Assign to the outer code variable
+
 
         // 1. Validar sesión
         if (!session.participantId || !session.roomId) {
@@ -47,15 +50,18 @@ export async function GET(req: Request, { params }: { params: { code: string } }
         return NextResponse.json({ participants, userPredictions });
 
     } catch (error) {
-        console.error(`Error al obtener datos para predicciones [${params.code}]:`, error);
+        console.error(`Error al obtener datos para predicciones [${code}]:`, error);
         return NextResponse.json({ message: "Ocurrió un error en el servidor." }, { status: 500 });
     }
 }
 
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+  let code: string | undefined; // Declare code here
   try {
     const session = await getSession();
-    const { code } = params;
+    const awaitedParams = await context.params;
+    code = awaitedParams.code; // Assign to the outer code variable
+
     
     // 1. Validar sesión
     if (!session.participantId || !session.roomId) {
@@ -81,7 +87,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
     const validation = PredictionsSchema.safeParse(body);
 
     if (!validation.success) {
-      return NextResponse.json({ message: "Datos de predicción inválidos.", errors: validation.error.formErrors }, { status: 400 });
+      return NextResponse.json({ message: "Datos de predicción inválidos.", errors: validation.error.flatten().formErrors }, { status: 400 });
     }
 
     const { predictions } = validation.data;
@@ -117,7 +123,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
     return NextResponse.json({ message: "Predicciones guardadas correctamente." });
 
   } catch (error) {
-    console.error(`Error al guardar las predicciones [${params.code}]:`, error);
+    console.error(`Error al guardar las predicciones [${code}]:`, error);
     return NextResponse.json({ message: "Ocurrió un error en el servidor." }, { status: 500 });
   }
 }

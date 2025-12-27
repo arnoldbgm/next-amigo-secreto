@@ -31,7 +31,7 @@ export const PredictionsSchema = z.object({
 // Esquema para actualizar el estado de la sala
 export const UpdateStatusSchema = z.object({
     status: z.enum(["predicting", "locked", "results"], {
-        errorMap: () => ({ message: "El estado proporcionado no es válido." })
+        message: "El estado proporcionado no es válido."
     })
 })
 

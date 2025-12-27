@@ -1,12 +1,14 @@
 // app/api/rooms/[code]/route.ts
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 
-export async function GET(req: Request, { params }: { params: { code: string } }) {
+export async function GET(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+  let code: string | undefined; // Declare code here
   try {
     const session = await getSession();
-    const { code } = params;
+    const awaitedParams = await context.params;
+    code = awaitedParams.code; // Assign to the outer code variable
 
     // 1. Encontrar la sala por el código
     const room = await prisma.room.findUnique({
@@ -47,7 +49,7 @@ export async function GET(req: Request, { params }: { params: { code: string } }
     return NextResponse.json(data);
 
   } catch (error) {
-    console.error(`Error al obtener la información de la sala [${params.code}]:`, error);
+    console.error(`Error al obtener la información de la sala [${code}]:`, error);
     return NextResponse.json({ message: "Ocurrió un error en el servidor." }, { status: 500 });
   }
 }

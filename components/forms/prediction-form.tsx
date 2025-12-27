@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { useForm, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PredictionsSchema, type PredictionsInput } from "@/lib/validations";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -20,7 +19,7 @@ interface PredictionFormProps {
 }
 
 export function PredictionForm({ roomCode, currentParticipantId }: PredictionFormProps) {
-  const router = useRouter();
+
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -98,7 +97,7 @@ export function PredictionForm({ roomCode, currentParticipantId }: PredictionFor
   }
   
   if (isLoading) return <p>Cargando formulario de predicciones...</p>;
-  if (error && !isLoading) return <p className="text-red-500">{error}</p>;
+  if (error && !isLoading) return <p className="text-red-600">{error}</p>;
 
   // Filtrar la lista de posibles dadores para que no incluyan al receptor
   const getPossibleGivers = (receiverId: string) => {
@@ -151,7 +150,7 @@ export function PredictionForm({ roomCode, currentParticipantId }: PredictionFor
                 {isSubmitting ? "Guardando..." : "Guardar Predicciones"}
              </Button>
              {submitSuccess && <p className="text-green-600">{submitSuccess}</p>}
-             {error && <p className="text-red-500">{error}</p>}
+             {error && <p className="text-red-600">{error}</p>}
           </div>
         </form>
       </CardContent>

@@ -76,10 +76,10 @@ export function CreateRoomForm() {
               disabled={isLoading}
             />
             {form.formState.errors.name && (
-              <p className="text-sm text-red-500">{form.formState.errors.name.message}</p>
+              <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
             )}
           </div>
-          {error && <p className="mt-4 text-sm text-center text-red-500">{error}</p>}
+          {error && <p className="mt-4 text-sm text-center text-destructive">{error}</p>}
         </CardContent>
         <CardFooter>
           <Button type="submit" className="w-full" disabled={isLoading}>

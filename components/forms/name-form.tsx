@@ -62,7 +62,7 @@ export function NameForm({ roomCode }: NameFormProps) {
     <Card className="w-full max-w-md mt-8">
       <CardHeader>
         <CardTitle>¡Casi dentro!</CardTitle>
-        <CardDescription>Elige tu nombre para unirte a la sala <span className="font-bold text-neutral-800 dark:text-neutral-200">{roomCode}</span>.</CardDescription>
+        <CardDescription>Elige tu nombre para unirte a la sala <span className="font-bold text-zinc-900">{roomCode}</span>.</CardDescription>
       </CardHeader>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <CardContent>
@@ -75,10 +75,10 @@ export function NameForm({ roomCode }: NameFormProps) {
               disabled={isLoading}
             />
             {form.formState.errors.name && (
-              <p className="text-sm text-red-500">{form.formState.errors.name.message}</p>
+              <p className="text-sm text-red-600">{form.formState.errors.name.message}</p>
             )}
           </div>
-          {error && <p className="mt-4 text-sm text-center text-red-500">{error}</p>}
+          {error && <p className="mt-4 text-sm text-center text-red-600">{error}</p>}
         </CardContent>
         <CardFooter>
           <Button type="submit" className="w-full" disabled={isLoading}>

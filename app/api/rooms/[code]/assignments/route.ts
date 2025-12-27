@@ -1,13 +1,15 @@
 // app/api/rooms/[code]/assignments/route.ts
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { generarSorteo } from "@/lib/sorteo";
 
-export async function POST(req: Request, { params }: { params: { code: string } }) {
+export async function POST(req: NextRequest, context: { params: Promise<{ code: string; }> }) {
+  let code: string | undefined; // Declare code here
   try {
     const session = await getSession();
-    const { code } = params;
+    const awaitedParams = await context.params;
+    code = awaitedParams.code; // Assign to the outer code variable
 
     // 1. Validar sesión y permisos de administrador
     if (!session.participantId || !session.roomId || !session.isAdmin) {
@@ -53,7 +55,7 @@ export async function POST(req: Request, { params }: { params: { code: string } 
     return NextResponse.json({ message: "Sorteo realizado correctamente." });
 
   } catch (error) {
-    console.error(`Error al generar el sorteo [${params.code}]:`, error);
+    console.error(`Error al generar el sorteo [${code}]:`, error);
     if (error instanceof Error) {
         return NextResponse.json({ message: error.message }, { status: 400 });
     }

@@ -39,7 +39,7 @@ export function generarSorteo(participants: Pick<Participant, 'id'>[]): Omit<Ass
   }
 
   const givers = participants.map(p => p.id);
-  let receivers = shuffleArray(givers);
+  const receivers = shuffleArray(givers);
 
   // Comprobar si hay auto-asignaciones y corregirlas.
   // Un simple swap es suficiente para resolver conflictos.

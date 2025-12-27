@@ -1,18 +1,18 @@
 // app/api/rooms/route.ts
-import { NextResponse } from "next/server";
-import { z } from "zod";
+import { NextRequest, NextResponse } from "next/server";
+
 import { CreateRoomSchema } from "@/lib/validations";
 import { generateRoomCode } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
 import { setSession } from "@/lib/session";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const validation = CreateRoomSchema.safeParse(body);
 
     if (!validation.success) {
-      return NextResponse.json({ message: "Datos inválidos.", errors: validation.error.formErrors }, { status: 400 });
+      return NextResponse.json({ message: "Datos inválidos.", errors: validation.error.flatten().formErrors }, { status: 400 });
     }
 
     const { name } = validation.data;
